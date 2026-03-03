@@ -1,18 +1,15 @@
-import { sql } from "drizzle-orm";
-import { pgTable, text, varchar } from "drizzle-orm/pg-core";
-import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
-export const users = pgTable("users", {
-  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  username: text("username").notNull().unique(),
-  password: text("password").notNull(),
+export const mentorritFormSchema = z.object({
+  naamMentor: z.string().max(200).optional().default(""),
+  naamChauffeur: z.string().max(200).optional().default(""),
+  inladen: z.string().max(5000).optional().default(""),
+  rijdenvaardigheid: z.string().max(5000).optional().default(""),
+  navigeren: z.string().max(5000).optional().default(""),
+  bezorgen: z.string().max(5000).optional().default(""),
+  aandachtspunten: z.string().max(5000).optional().default(""),
+  feedbackMentor: z.string().max(5000).optional().default(""),
+  extra: z.string().max(5000).optional().default(""),
 });
 
-export const insertUserSchema = createInsertSchema(users).pick({
-  username: true,
-  password: true,
-});
-
-export type InsertUser = z.infer<typeof insertUserSchema>;
-export type User = typeof users.$inferSelect;
+export type MentorritForm = z.infer<typeof mentorritFormSchema>;

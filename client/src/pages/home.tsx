@@ -1,0 +1,252 @@
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { mentorritFormSchema, type MentorritForm } from "@shared/schema";
+import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Card } from "@/components/ui/card";
+import { useToast } from "@/hooks/use-toast";
+import { DHLLogo } from "@/components/dhl-logo";
+import { FileText, Download, RotateCcw, Loader2 } from "lucide-react";
+
+const FORM_SECTIONS = [
+  { key: "inladen" as const, label: "Inladen", description: "Omschrijvingveld" },
+  { key: "rijdenvaardigheid" as const, label: "Rijdenvaardigheid", description: "Omschrijvingveld" },
+  { key: "navigeren" as const, label: "Navigeren", description: "Omschrijvingveld" },
+  { key: "bezorgen" as const, label: "Bezorgen", description: "Omschrijvingveld" },
+  { key: "aandachtspunten" as const, label: "Aandachtspunten", description: "Omschrijvingveld" },
+  { key: "feedbackMentor" as const, label: "Feedback mentor", description: "Omschrijvingveld" },
+  { key: "extra" as const, label: "Extra", description: "Omschrijvingveld" },
+];
+
+export default function Home() {
+  const [pdfUrl, setPdfUrl] = useState<string | null>(null);
+  const [isGenerating, setIsGenerating] = useState(false);
+  const { toast } = useToast();
+
+  const form = useForm<MentorritForm>({
+    resolver: zodResolver(mentorritFormSchema),
+    defaultValues: {
+      naamMentor: "",
+      naamChauffeur: "",
+      inladen: "",
+      rijdenvaardigheid: "",
+      navigeren: "",
+      bezorgen: "",
+      aandachtspunten: "",
+      feedbackMentor: "",
+      extra: "",
+    },
+  });
+
+  const handleGenerate = async (data: MentorritForm) => {
+    const hasContent = Object.values(data).some((v) => v && v.trim().length > 0);
+    if (!hasContent) {
+      toast({
+        title: "Vul minimaal 1 veld in",
+        description: "Je moet minimaal 1 veld invullen om een PDF te genereren.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setIsGenerating(true);
+    try {
+      const response = await fetch("/api/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+
+      if (!response.ok) {
+        throw new Error("PDF generatie mislukt");
+      }
+
+      const blob = await response.blob();
+      if (pdfUrl) {
+        URL.revokeObjectURL(pdfUrl);
+      }
+      const url = URL.createObjectURL(blob);
+      setPdfUrl(url);
+
+      toast({
+        title: "PDF gegenereerd",
+        description: "Je kunt het verslag nu bekijken en downloaden.",
+      });
+    } catch {
+      toast({
+        title: "Fout",
+        description: "Er is iets misgegaan bij het genereren van de PDF.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsGenerating(false);
+    }
+  };
+
+  const handleReset = () => {
+    form.reset();
+    if (pdfUrl) {
+      URL.revokeObjectURL(pdfUrl);
+      setPdfUrl(null);
+    }
+    toast({
+      title: "Formulier leeggemaakt",
+      description: "Alle velden zijn gereset.",
+    });
+  };
+
+  const handleDownload = () => {
+    if (!pdfUrl) return;
+    const a = document.createElement("a");
+    a.href = pdfUrl;
+    a.download = `DHL_Mentorrit_Verslag_${new Date().toISOString().slice(0, 10)}.pdf`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  };
+
+  return (
+    <div className="min-h-screen bg-background">
+      <header className="bg-[#FFCC00] border-b-4 border-[#D40511] sticky top-0 z-50">
+        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-4">
+            <DHLLogo className="h-9 sm:h-10" />
+            <div className="h-8 w-px bg-[#D40511]/30" />
+            <div>
+              <h1 className="text-lg sm:text-xl font-bold text-[#D40511] tracking-tight leading-none" data-testid="text-title">
+                Mentorrit Verslag
+              </h1>
+              <p className="text-[11px] text-[#333] font-medium mt-0.5">
+                Excellence. Simply Delivered.
+              </p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div className="flex flex-col lg:flex-row gap-6">
+          <div className="w-full lg:w-1/2 xl:w-5/12">
+            <Card className="border border-border bg-card p-5 sm:p-6">
+              <div className="flex items-center gap-2 mb-5">
+                <FileText className="h-5 w-5 text-[#D40511]" />
+                <h2 className="text-lg font-semibold text-foreground" data-testid="text-form-heading">Verslagformulier</h2>
+              </div>
+
+              <form onSubmit={form.handleSubmit(handleGenerate)} className="space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="space-y-1.5">
+                    <Label htmlFor="naamMentor" className="text-sm font-medium">Naam mentor</Label>
+                    <Input
+                      id="naamMentor"
+                      placeholder="Naam van de mentor"
+                      {...form.register("naamMentor")}
+                      data-testid="input-naam-mentor"
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label htmlFor="naamChauffeur" className="text-sm font-medium">Naam chauffeur</Label>
+                    <Input
+                      id="naamChauffeur"
+                      placeholder="Naam van de chauffeur"
+                      {...form.register("naamChauffeur")}
+                      data-testid="input-naam-chauffeur"
+                    />
+                  </div>
+                </div>
+
+                <div className="h-px bg-border" />
+
+                {FORM_SECTIONS.map((section) => (
+                  <div key={section.key} className="space-y-1.5">
+                    <Label htmlFor={section.key} className="text-sm font-medium">
+                      {section.label}
+                      <span className="text-muted-foreground font-normal ml-1.5 text-xs">({section.description})</span>
+                    </Label>
+                    <Textarea
+                      id={section.key}
+                      placeholder={`Beschrijf ${section.label.toLowerCase()}...`}
+                      className="min-h-[120px] resize-y"
+                      {...form.register(section.key)}
+                      data-testid={`textarea-${section.key}`}
+                    />
+                  </div>
+                ))}
+
+                <div className="flex flex-wrap gap-3 pt-3">
+                  <Button
+                    type="submit"
+                    disabled={isGenerating}
+                    className="bg-[#D40511] text-white flex-1 sm:flex-none"
+                    data-testid="button-generate"
+                  >
+                    {isGenerating ? (
+                      <>
+                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                        Bezig...
+                      </>
+                    ) : (
+                      <>
+                        <FileText className="mr-2 h-4 w-4" />
+                        Genereer PDF
+                      </>
+                    )}
+                  </Button>
+
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={handleReset}
+                    data-testid="button-reset"
+                  >
+                    <RotateCcw className="mr-2 h-4 w-4" />
+                    Leegmaken
+                  </Button>
+                </div>
+              </form>
+            </Card>
+          </div>
+
+          <div className="w-full lg:w-1/2 xl:w-7/12 lg:sticky lg:top-[76px] lg:self-start">
+            {pdfUrl ? (
+              <Card className="border border-border bg-card p-4">
+                <div className="flex items-center justify-between gap-3 mb-3">
+                  <h2 className="text-lg font-semibold text-foreground" data-testid="text-preview-heading">Preview</h2>
+                  <Button
+                    onClick={handleDownload}
+                    className="bg-[#D40511] text-white"
+                    data-testid="button-download"
+                  >
+                    <Download className="mr-2 h-4 w-4" />
+                    Download PDF
+                  </Button>
+                </div>
+                <div className="rounded-md border border-border bg-white" style={{ height: "calc(100vh - 200px)", minHeight: "500px" }}>
+                  <iframe
+                    src={pdfUrl}
+                    className="w-full h-full rounded-md"
+                    title="PDF Preview"
+                    data-testid="iframe-preview"
+                  />
+                </div>
+              </Card>
+            ) : (
+              <Card className="border border-border bg-card p-8 flex flex-col items-center justify-center text-center" style={{ minHeight: "400px" }}>
+                <div className="bg-[#FFCC00]/20 rounded-full p-6 mb-4">
+                  <FileText className="h-12 w-12 text-[#D40511]" />
+                </div>
+                <h3 className="text-lg font-semibold text-foreground mb-2" data-testid="text-empty-state">Nog geen preview</h3>
+                <p className="text-muted-foreground text-sm max-w-xs">
+                  Vul het formulier in en klik op "Genereer PDF" om een preview van het verslag te zien.
+                </p>
+              </Card>
+            )}
+          </div>
+        </div>
+      </main>
+    </div>
+  );
+}
