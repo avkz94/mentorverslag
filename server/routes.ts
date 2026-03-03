@@ -1,7 +1,10 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import PDFDocument from "pdfkit";
+import path from "path";
 import { mentorritFormSchema } from "@shared/schema";
+
+const DHL_LOGO_PATH = path.join(import.meta.dirname, "dhl-logo.png");
 
 const SECTIONS = [
   { key: "inladen", label: "Inladen" },
@@ -59,8 +62,10 @@ export async function registerRoutes(
       doc.rect(0, 0, doc.page.width, 60).fill("#FFCC00");
       doc.rect(0, 60, doc.page.width, 3).fill("#D40511");
 
+      doc.image(DHL_LOGO_PATH, doc.page.width - 56 - 100, 10, { width: 100 });
+
       doc.fontSize(20).font("Helvetica-Bold").fillColor("#D40511");
-      doc.text("DHL Mentorrit Verslag", 56, 20, { width: pageWidth });
+      doc.text("DHL Mentorrit Verslag", 56, 20, { width: pageWidth - 110 });
 
       doc.y = 76;
 

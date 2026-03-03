@@ -103,7 +103,10 @@ export default function Home() {
     if (!pdfUrl) return;
     const a = document.createElement("a");
     a.href = pdfUrl;
-    a.download = `DHL_Mentorrit_Verslag_${new Date().toISOString().slice(0, 10)}.pdf`;
+    const date = new Date().toISOString().slice(0, 10);
+    const chauffeur = form.getValues("naamChauffeur")?.trim();
+    const namePart = chauffeur ? `_${chauffeur.replace(/\s+/g, "_")}` : "";
+    a.download = `DHL_Mentorrit_Verslag${namePart}_${date}.pdf`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
