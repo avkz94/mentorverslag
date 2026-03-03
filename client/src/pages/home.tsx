@@ -151,16 +151,16 @@ export default function Home() {
       <header className="bg-[#FFCC00] border-b-4 border-[#D40511] sticky top-0 z-50">
         <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
           <div className="flex items-center gap-4">
-            <img src={dhlLogoPath} alt="DHL Logo" className="h-10 sm:h-12" data-testid="img-dhl-logo" />
-            <div className="h-8 w-px bg-[#D40511]/30" />
-            <div>
-              <h1 className="text-lg sm:text-xl font-bold text-[#D40511] tracking-tight leading-none" data-testid="text-title">
-                Mentorritverslag
-              </h1>
-              <p className="text-[11px] text-[#333] font-medium mt-0.5">
+            <div className="flex flex-col items-center">
+              <img src={dhlLogoPath} alt="DHL Logo" className="h-10 sm:h-12" data-testid="img-dhl-logo" />
+              <p className="text-[9px] text-[#333] font-medium mt-0.5">
                 Excellence. Simply Delivered.
               </p>
             </div>
+            <div className="h-8 w-px bg-[#D40511]/30" />
+            <h1 className="text-lg sm:text-xl font-bold text-[#D40511] tracking-tight leading-none" data-testid="text-title">
+              Mentorritverslag
+            </h1>
           </div>
         </div>
       </header>
