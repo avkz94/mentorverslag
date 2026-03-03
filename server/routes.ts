@@ -52,16 +52,15 @@ export async function registerRoutes(
 
       const pageWidth = doc.page.width - doc.page.margins.left - doc.page.margins.right;
 
-      doc.rect(0, 0, doc.page.width, 80).fill("#FFCC00");
-      doc.rect(0, 80, doc.page.width, 4).fill("#D40511");
+      doc.rect(0, 0, doc.page.width, 60).fill("#FFCC00");
+      doc.rect(0, 60, doc.page.width, 3).fill("#D40511");
 
-      doc.fontSize(24).font("Helvetica-Bold").fillColor("#D40511");
-      doc.text("DHL Mentorrit Verslag", 56, 28, { width: pageWidth });
+      doc.fontSize(20).font("Helvetica-Bold").fillColor("#D40511");
+      doc.text("DHL Mentorrit Verslag", 56, 20, { width: pageWidth });
 
-      doc.moveDown(0.5);
-      doc.y = 100;
+      doc.y = 76;
 
-      doc.fontSize(10).font("Helvetica").fillColor("#333333");
+      doc.fontSize(9).font("Helvetica").fillColor("#333333");
       doc.text(`Datum: ${formatDate()}`, 56, doc.y, { width: pageWidth });
 
       if (data.naamMentor) {
@@ -71,39 +70,34 @@ export async function registerRoutes(
         doc.text(`Chauffeur: ${data.naamChauffeur}`, 56, doc.y, { width: pageWidth });
       }
 
-      doc.moveDown(1);
+      doc.moveDown(0.6);
 
-      doc.moveTo(56, doc.y).lineTo(56 + pageWidth, doc.y).strokeColor("#DDDDDD").lineWidth(1).stroke();
-      doc.moveDown(0.8);
+      doc.moveTo(56, doc.y).lineTo(56 + pageWidth, doc.y).strokeColor("#DDDDDD").lineWidth(0.5).stroke();
+      doc.moveDown(0.5);
 
       for (const section of SECTIONS) {
         const value = data[section.key as keyof typeof data] || "";
 
-        if (doc.y > doc.page.height - 120) {
-          doc.addPage();
-        }
+        doc.rect(56, doc.y, pageWidth, 18).fill("#F5F5F5");
+        doc.rect(56, doc.y, 3, 18).fill("#D40511");
 
-        doc.rect(56, doc.y, pageWidth, 24).fill("#F5F5F5");
-        doc.rect(56, doc.y, 3, 24).fill("#D40511");
+        doc.fontSize(10).font("Helvetica-Bold").fillColor("#1A1A1A");
+        doc.text(section.label, 64, doc.y + 4, { width: pageWidth - 8 });
 
-        doc.fontSize(12).font("Helvetica-Bold").fillColor("#1A1A1A");
-        doc.text(section.label, 66, doc.y + 6, { width: pageWidth - 10 });
+        doc.moveDown(0.5);
 
-        doc.moveDown(0.3);
-
-        doc.fontSize(11).font("Helvetica").fillColor("#333333");
+        doc.fontSize(9).font("Helvetica").fillColor("#333333");
         const textContent = value.trim() || "(geen)";
         doc.text(textContent, 56, doc.y, {
           width: pageWidth,
-          lineGap: 3,
+          lineGap: 2,
         });
 
-        doc.moveDown(1);
+        doc.moveDown(0.6);
       }
 
-      const bottomY = doc.page.height - 40;
-      doc.fontSize(8).font("Helvetica").fillColor("#999999");
-      doc.text("DHL Mentorrit Verslag - Vertrouwelijk", 56, bottomY, {
+      doc.fontSize(7).font("Helvetica").fillColor("#999999");
+      doc.text("DHL Mentorrit Verslag - Vertrouwelijk", 56, doc.page.height - 36, {
         width: pageWidth,
         align: "center",
       });
