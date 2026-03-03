@@ -121,7 +121,18 @@ export default function Home() {
   };
 
   const handleReset = () => {
-    form.reset();
+    form.reset({
+      naamMentor: "",
+      naamChauffeur: "",
+      ritnummer: "",
+      inladen: "",
+      rijdenvaardigheid: "",
+      navigeren: "",
+      bezorgen: "",
+      aandachtspunten: "",
+      feedbackMentor: "",
+      extra: "",
+    });
     localStorage.removeItem(STORAGE_KEY);
     if (pdfUrl) {
       URL.revokeObjectURL(pdfUrl);
