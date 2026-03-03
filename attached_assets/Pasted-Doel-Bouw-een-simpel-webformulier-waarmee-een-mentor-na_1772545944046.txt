@@ -1,0 +1,144 @@
+Doel
+
+Bouw een simpel webformulier waarmee een mentor na een DHL mentorrit snel een verslag kan invullen. Na het invullen moet de app:
+
+Een PDF genereren met de ingevulde tekst (netjes opgemaakt).
+
+Een live preview tonen van hoe het verslag eruitziet (na invullen, zonder te downloaden).
+
+De gebruiker moet de PDF kunnen downloaden.
+
+Velden (form)
+
+Alle velden zijn multiline tekstvelden (textarea) met voldoende hoogte (bijv. 6-10 regels). Labels exact zoals hieronder:
+
+Inladen (Omschrijvingveld)
+
+Rijdenvaardigheid (Omschrijvingveld)
+
+Navigeren (Omschrijvingveld)
+
+Bezorgen (Omschrijvingveld)
+
+Aandachtspunten (Omschrijvingveld)
+
+Feedback mentor (Omschrijvingveld)
+
+Extra (Omschrijvingveld)
+
+Optioneel (mag, maar niet verplicht): bovenaan een korte titel: “DHL Mentorrit Verslag”.
+
+UX / Layout
+
+Links: formulier met velden + knop “Genereer PDF”.
+
+Rechts: PDF preview (ingesloten viewer) zodra de PDF is gegenereerd.
+
+Responsive: op mobiel onder elkaar (formulier boven, preview onder).
+
+Functionaliteit
+1) Invoer
+
+Gebruiker vult de 7 tekstvelden in.
+
+Knop: “Genereer PDF”
+
+Validatie: minimaal 1 veld gevuld (of alles verplicht, kies simpel: alles optioneel maar beter minimaal 1 veld).
+
+2) PDF genereren
+
+Bij klik op “Genereer PDF”:
+
+De server maakt een PDF met:
+
+Titel bovenaan: DHL Mentorrit Verslag
+
+Per sectie: kop (bold) + tekst eronder
+
+Tekst moet automatisch afbreken (word wrap) en over meerdere pagina’s kunnen lopen indien nodig
+
+Nette marges (bijv. 2 cm)
+
+PDF wordt teruggegeven als bestand/bytes.
+
+3) Preview
+
+Na het genereren:
+
+Toon de PDF in een embedded preview rechts (bijv. <iframe> of PDF viewer).
+
+Toon een knop “Download PDF”.
+
+Preview wordt pas zichtbaar na het genereren (dus niet leeg).
+
+Technische keuzes (aanrader voor Replit)
+
+Stack: Node.js + Express + client-side HTML/CSS/JS
+
+Frontend: simpele HTML pagina met form + preview pane.
+
+Backend: Express endpoint dat PDF maakt.
+
+PDF library (Node):
+
+Aanrader: pdf-lib of PDFKit
+
+PDFKit is erg geschikt voor tekstblokken en meerdere pagina’s.
+
+pdf-lib is ook prima maar iets meer “handwerk” voor layout.
+
+Endpoints
+
+GET / -> serveert de HTML UI
+
+POST /generate -> ontvangt JSON met de 7 velden, retourneert application/pdf
+
+Preview techniek
+
+Frontend ontvangt PDF als blob, maakt URL.createObjectURL(blob) en zet dat in <iframe src="...">.
+
+Downloadknop linkt naar dezelfde blob-url.
+
+PDF opmaakregels
+
+Titel: groot (bijv. 18-22pt), bold.
+
+Sectiekoppen: 12-14pt bold.
+
+Sectietekst: 11-12pt normaal.
+
+Tussen secties: witruimte (bijv. 10-14px equivalent in PDF).
+
+Als tekst leeg is: sectie toch tonen met “(geen)” of sectie overslaan. (Kies 1: simpel = toon “(geen)”).
+
+Extra’s (optioneel, maar handig)
+
+Button “Leegmaken” om alle velden te resetten.
+
+Automatisch datum/tijd toevoegen bovenaan in de PDF (bijv. “Datum: 03-03-2026”).
+
+Een extra veld “Naam mentor” en “Naam chauffeur” (alleen als gewenst).
+
+Acceptatiecriteria (wanneer is het af?)
+
+Ik kan de app openen in Replit via de webview.
+
+Ik kan in alle 7 velden tekst typen.
+
+Bij “Genereer PDF” verschijnt rechts een preview.
+
+Ik kan de PDF downloaden.
+
+Lange teksten lopen netjes door naar nieuwe regels en nieuwe pagina’s.
+
+PDF bevat alle secties in de juiste volgorde.
+
+Bestandsstructuur (suggestie)
+
+/server.js (Express server + PDF generatie)
+
+/public/index.html
+
+/public/style.css
+
+/public/app.js
