@@ -73,6 +73,9 @@ export async function registerRoutes(
       if (data.naamChauffeur) {
         doc.text(`Chauffeur: ${data.naamChauffeur}`, 56, doc.y, { width: pageWidth });
       }
+      if (data.ritnummer) {
+        doc.text(`Ritnummer: ${data.ritnummer}`, 56, doc.y, { width: pageWidth });
+      }
 
       doc.moveDown(0.4);
 

@@ -31,6 +31,7 @@ export default function Home() {
     defaultValues: {
       naamMentor: "",
       naamChauffeur: "",
+      ritnummer: "",
       inladen: "",
       rijdenvaardigheid: "",
       navigeren: "",
@@ -137,7 +138,7 @@ export default function Home() {
               </div>
 
               <form onSubmit={form.handleSubmit(handleGenerate)} className="space-y-4">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div className="space-y-1.5">
                     <Label htmlFor="naamMentor" className="text-sm font-medium">Naam mentor</Label>
                     <Input
@@ -154,6 +155,15 @@ export default function Home() {
                       placeholder="Naam van de chauffeur"
                       {...form.register("naamChauffeur")}
                       data-testid="input-naam-chauffeur"
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label htmlFor="ritnummer" className="text-sm font-medium">Ritnummer</Label>
+                    <Input
+                      id="ritnummer"
+                      placeholder="Ritnummer"
+                      {...form.register("ritnummer")}
+                      data-testid="input-ritnummer"
                     />
                   </div>
                 </div>
