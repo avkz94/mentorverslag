@@ -43,6 +43,8 @@ export async function registerRoutes(
       const doc = new PDFDocument({
         size: "A4",
         margins: { top: 56, bottom: 56, left: 56, right: 56 },
+        bufferPages: true,
+        autoFirstPage: true,
         info: {
           Title: "DHL Mentorrit Verslag",
           Author: data.naamMentor || "DHL Mentor",
@@ -100,12 +102,19 @@ export async function registerRoutes(
         doc.moveDown(0.6);
       }
 
+      const page = doc.bufferedPageRange();
+      doc.switchToPage(page.start);
+
+      doc.save();
       doc.fontSize(7).font("Helvetica").fillColor("#999999");
       doc.text("DHL Mentorrit Verslag - Vertrouwelijk", 56, doc.page.height - 36, {
         width: pageWidth,
         align: "center",
+        lineBreak: false,
       });
+      doc.restore();
 
+      doc.flushPages();
       doc.end();
     } catch (error) {
       console.error("PDF generation error:", error);
