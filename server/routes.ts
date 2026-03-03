@@ -62,10 +62,13 @@ export async function registerRoutes(
       doc.rect(0, 0, doc.page.width, 60).fill("#FFCC00");
       doc.rect(0, 60, doc.page.width, 3).fill("#D40511");
 
-      doc.image(DHL_LOGO_PATH, doc.page.width - 56 - 100, 10, { width: 100 });
+      doc.image(DHL_LOGO_PATH, 56, 10, { width: 100 });
 
-      doc.fontSize(20).font("Helvetica-Bold").fillColor("#D40511");
-      doc.text("DHL Mentorrit Verslag", 56, 20, { width: pageWidth - 110 });
+      const headerTitle = data.naamChauffeur?.trim()
+        ? `Mentorritverslag - ${data.naamChauffeur.trim()}`
+        : "Mentorritverslag";
+      doc.fontSize(18).font("Helvetica-Bold").fillColor("#D40511");
+      doc.text(headerTitle, 170, 22, { width: pageWidth - 120, align: "right" });
 
       doc.y = 76;
 
