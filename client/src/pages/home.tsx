@@ -293,6 +293,12 @@ export default function Home() {
           </div>
         </div>
       </main>
+
+      <footer className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-4 border-t border-border">
+        <p className="text-xs text-muted-foreground text-center" data-testid="text-disclaimer">
+          PDF's worden niet opgeslagen op de server. Na het genereren is de PDF alleen beschikbaar in je browser. Formuliergegevens worden tijdelijk (max. 24 uur) lokaal in je browser bewaard.
+        </p>
+      </footer>
     </div>
   );
 }
