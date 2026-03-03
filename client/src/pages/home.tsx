@@ -12,13 +12,13 @@ import { DHLLogo } from "@/components/dhl-logo";
 import { FileText, Download, RotateCcw, Loader2 } from "lucide-react";
 
 const FORM_SECTIONS = [
-  { key: "inladen" as const, label: "Inladen", description: "Omschrijvingveld" },
-  { key: "rijdenvaardigheid" as const, label: "Rijdenvaardigheid", description: "Omschrijvingveld" },
-  { key: "navigeren" as const, label: "Navigeren", description: "Omschrijvingveld" },
-  { key: "bezorgen" as const, label: "Bezorgen", description: "Omschrijvingveld" },
-  { key: "aandachtspunten" as const, label: "Aandachtspunten", description: "Omschrijvingveld" },
-  { key: "feedbackMentor" as const, label: "Feedback mentor", description: "Omschrijvingveld" },
-  { key: "extra" as const, label: "Extra", description: "Omschrijvingveld" },
+  { key: "inladen" as const, label: "Inladen" },
+  { key: "rijdenvaardigheid" as const, label: "Rijdenvaardigheid" },
+  { key: "navigeren" as const, label: "Navigeren" },
+  { key: "bezorgen" as const, label: "Bezorgen" },
+  { key: "aandachtspunten" as const, label: "Aandachtspunten" },
+  { key: "feedbackMentor" as const, label: "Feedback mentor" },
+  { key: "extra" as const, label: "Extra" },
 ];
 
 export default function Home() {
@@ -164,7 +164,6 @@ export default function Home() {
                   <div key={section.key} className="space-y-1.5">
                     <Label htmlFor={section.key} className="text-sm font-medium">
                       {section.label}
-                      <span className="text-muted-foreground font-normal ml-1.5 text-xs">({section.description})</span>
                     </Label>
                     <Textarea
                       id={section.key}
