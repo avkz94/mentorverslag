@@ -25,7 +25,7 @@ const DHL_LOGO_PATH = resolveLogoPath();
 
 const SECTIONS = [
   { key: "inladen", label: "Inladen" },
-  { key: "rijdenvaardigheid", label: "Rijdenvaardigheid" },
+  { key: "rijdenvaardigheid", label: "Rijvaardigheid" },
   { key: "navigeren", label: "Navigeren" },
   { key: "bezorgen", label: "Bezorgen" },
   { key: "aandachtspunten", label: "Aandachtspunten" },

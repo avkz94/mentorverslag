@@ -37,7 +37,7 @@ function saveForm(data: Partial<MentorritForm>) {
 
 const FORM_SECTIONS = [
   { key: "inladen" as const, label: "Inladen" },
-  { key: "rijdenvaardigheid" as const, label: "Rijdenvaardigheid" },
+  { key: "rijdenvaardigheid" as const, label: "Rijvaardigheid" },
   { key: "navigeren" as const, label: "Navigeren" },
   { key: "bezorgen" as const, label: "Bezorgen" },
   { key: "aandachtspunten" as const, label: "Aandachtspunten" },
