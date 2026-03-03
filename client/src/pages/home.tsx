@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { mentorritFormSchema, type MentorritForm } from "@shared/schema";
@@ -10,6 +10,30 @@ import { Card } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 import dhlLogoPath from "@assets/DHL_Logo_BF_rgb_1772546445469.png";
 import { FileText, Download, RotateCcw, Loader2 } from "lucide-react";
+
+const STORAGE_KEY = "dhl-mentorrit-form";
+const STORAGE_TTL = 24 * 60 * 60 * 1000;
+
+function loadSavedForm(): Partial<MentorritForm> | null {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return null;
+    const saved = JSON.parse(raw);
+    if (!saved.timestamp || Date.now() - saved.timestamp > STORAGE_TTL) {
+      localStorage.removeItem(STORAGE_KEY);
+      return null;
+    }
+    return saved.data;
+  } catch {
+    return null;
+  }
+}
+
+function saveForm(data: Partial<MentorritForm>) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ data, timestamp: Date.now() }));
+  } catch {}
+}
 
 const FORM_SECTIONS = [
   { key: "inladen" as const, label: "Inladen" },
@@ -26,21 +50,30 @@ export default function Home() {
   const [isGenerating, setIsGenerating] = useState(false);
   const { toast } = useToast();
 
+  const saved = loadSavedForm();
+
   const form = useForm<MentorritForm>({
     resolver: zodResolver(mentorritFormSchema),
     defaultValues: {
-      naamMentor: "",
-      naamChauffeur: "",
-      ritnummer: "",
-      inladen: "",
-      rijdenvaardigheid: "",
-      navigeren: "",
-      bezorgen: "",
-      aandachtspunten: "",
-      feedbackMentor: "",
-      extra: "",
+      naamMentor: saved?.naamMentor || "",
+      naamChauffeur: saved?.naamChauffeur || "",
+      ritnummer: saved?.ritnummer || "",
+      inladen: saved?.inladen || "",
+      rijdenvaardigheid: saved?.rijdenvaardigheid || "",
+      navigeren: saved?.navigeren || "",
+      bezorgen: saved?.bezorgen || "",
+      aandachtspunten: saved?.aandachtspunten || "",
+      feedbackMentor: saved?.feedbackMentor || "",
+      extra: saved?.extra || "",
     },
   });
+
+  useEffect(() => {
+    const subscription = form.watch((values) => {
+      saveForm(values as Partial<MentorritForm>);
+    });
+    return () => subscription.unsubscribe();
+  }, [form]);
 
   const handleGenerate = async (data: MentorritForm) => {
     const hasContent = Object.values(data).some((v) => v && v.trim().length > 0);
@@ -89,6 +122,7 @@ export default function Home() {
 
   const handleReset = () => {
     form.reset();
+    localStorage.removeItem(STORAGE_KEY);
     if (pdfUrl) {
       URL.revokeObjectURL(pdfUrl);
       setPdfUrl(null);
