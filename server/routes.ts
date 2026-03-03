@@ -90,6 +90,10 @@ export async function registerRoutes(
       for (const section of SECTIONS) {
         const value = data[section.key as keyof typeof data] || "";
 
+        if (doc.y > doc.page.height - 80) {
+          doc.addPage();
+        }
+
         doc.rect(56, doc.y, pageWidth, 22).fill("#F5F5F5");
         doc.rect(56, doc.y, 3, 22).fill("#D40511");
 
