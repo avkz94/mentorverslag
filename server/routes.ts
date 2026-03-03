@@ -64,7 +64,7 @@ export async function registerRoutes(
 
       doc.y = 76;
 
-      doc.fontSize(11).font("Helvetica").fillColor("#333333");
+      doc.fontSize(13).font("Helvetica").fillColor("#333333");
       doc.text(`Datum: ${formatDate()}`, 56, doc.y, { width: pageWidth });
 
       if (data.naamMentor) {
@@ -74,30 +74,30 @@ export async function registerRoutes(
         doc.text(`Chauffeur: ${data.naamChauffeur}`, 56, doc.y, { width: pageWidth });
       }
 
-      doc.moveDown(0.5);
+      doc.moveDown(0.4);
 
       doc.moveTo(56, doc.y).lineTo(56 + pageWidth, doc.y).strokeColor("#DDDDDD").lineWidth(0.5).stroke();
-      doc.moveDown(0.4);
+      doc.moveDown(0.3);
 
       for (const section of SECTIONS) {
         const value = data[section.key as keyof typeof data] || "";
 
-        doc.rect(56, doc.y, pageWidth, 20).fill("#F5F5F5");
-        doc.rect(56, doc.y, 3, 20).fill("#D40511");
+        doc.rect(56, doc.y, pageWidth, 22).fill("#F5F5F5");
+        doc.rect(56, doc.y, 3, 22).fill("#D40511");
 
-        doc.fontSize(12).font("Helvetica-Bold").fillColor("#1A1A1A");
+        doc.fontSize(14).font("Helvetica-Bold").fillColor("#1A1A1A");
         doc.text(section.label, 64, doc.y + 4, { width: pageWidth - 8 });
 
-        doc.moveDown(0.4);
+        doc.moveDown(0.3);
 
-        doc.fontSize(11).font("Helvetica").fillColor("#333333");
+        doc.fontSize(13).font("Helvetica").fillColor("#333333");
         const textContent = value.trim() || "(geen)";
         doc.text(textContent, 56, doc.y, {
           width: pageWidth,
           lineGap: 2,
         });
 
-        doc.moveDown(0.5);
+        doc.moveDown(0.4);
       }
 
       const footerY = doc.page.height - 30;
