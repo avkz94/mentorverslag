@@ -121,7 +121,7 @@ export default function Home() {
             <div className="h-8 w-px bg-[#D40511]/30" />
             <div>
               <h1 className="text-lg sm:text-xl font-bold text-[#D40511] tracking-tight leading-none" data-testid="text-title">
-                Mentorrit Verslag
+                Mentorritverslag
               </h1>
               <p className="text-[11px] text-[#333] font-medium mt-0.5">
                 Excellence. Simply Delivered.

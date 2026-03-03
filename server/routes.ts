@@ -112,7 +112,7 @@ export async function registerRoutes(
       const savedY = doc.y;
       doc.page.margins.bottom = 0;
       doc.fontSize(7).font("Helvetica").fillColor("#999999");
-      doc.text("DHL Mentorrit Verslag - Vertrouwelijk", 56, footerY, {
+      doc.text("DHL Mentorritverslag - Vertrouwelijk", 56, footerY, {
         width: pageWidth,
         align: "center",
         lineBreak: false,
