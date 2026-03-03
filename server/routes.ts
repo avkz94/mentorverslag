@@ -2,9 +2,26 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import PDFDocument from "pdfkit";
 import path from "path";
+import fs from "fs";
+import { fileURLToPath } from "url";
 import { mentorritFormSchema } from "@shared/schema";
 
-const DHL_LOGO_PATH = path.join(import.meta.dirname, "dhl-logo.png");
+function resolveLogoPath(): string {
+  const candidates = [
+    path.join(process.cwd(), "server", "dhl-logo.png"),
+    path.join(process.cwd(), "dist", "dhl-logo.png"),
+  ];
+  try {
+    const dir = typeof __dirname !== "undefined" ? __dirname : path.dirname(fileURLToPath(import.meta.url));
+    candidates.unshift(path.join(dir, "dhl-logo.png"));
+  } catch {}
+  for (const p of candidates) {
+    if (fs.existsSync(p)) return p;
+  }
+  return candidates[0];
+}
+
+const DHL_LOGO_PATH = resolveLogoPath();
 
 const SECTIONS = [
   { key: "inladen", label: "Inladen" },
